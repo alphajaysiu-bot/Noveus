@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10090e">
+<title>NOVEUS – Crimson Edition</title>
+<style>
+:root{color-scheme:dark;--red:#ff315e;--pink:#ff63ad;--purple:#9b4dff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#3b1027,#160e17 48%,#09080c);color:#fff4f8;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;padding:20px}
+.app{width:min(100%,520px);display:flex;flex-direction:column;gap:16px;min-height:calc(100vh - 40px)}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.2em}header span{color:var(--red)}.edition{font-size:10px;letter-spacing:.1em;color:#e6b5ca;border:1px solid #633047;border-radius:20px;padding:7px 10px}
+.hero{text-align:center}.orb-wrap{height:210px;display:grid;place-items:center;position:relative}.halo{position:absolute;width:185px;height:185px;border-radius:50%;background:#ff174f35;filter:blur(30px);transition:.4s}
+.orb{width:148px;height:148px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 25%,#fff 0%,#ffb1d1 5%,#ff477c 15%,#b81755 36%,#5a164c 60%,#170e25 100%);box-shadow:inset -13px -17px 30px #080611aa,inset 8px 8px 20px #ffd5e866,0 0 28px #ff275d99,0 0 70px #c51b6c66;animation:float 5s ease-in-out infinite;transition:.3s}
+.orb:before{content:"";position:absolute;inset:-25%;border-radius:50%;background:conic-gradient(transparent,#ff4b8c99,#ffb4db88,transparent 45%,#a54cff88,transparent 75%,#ff3a6e99,transparent);filter:blur(8px);animation:spin 8s linear infinite}
+.orb:after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(ellipse at 30% 25%,#fff9,transparent 45%),radial-gradient(ellipse at 70% 76%,#9c35ff88,transparent 55%);filter:blur(5px)}
+.core{position:absolute;z-index:2;inset:32%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb3d5 18%,#f52b75 48%,#74205e 80%);filter:blur(3px);opacity:.8}
+.status{color:#e8cbd8;font-size:13px;letter-spacing:.05em}h1{font-size:27px;margin:9px 0 3px}.sub{color:#b9aab4;font-size:13px;margin:0}
+.modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:14px}.mode{background:#281722;border:1px solid #553044;color:#f4dce7;border-radius:30px;padding:9px 12px;font-size:12px}.mode.active{background:#70213f;border-color:#ff477c;box-shadow:0 0 16px #ff315844}
+.chat{flex:1;min-height:245px;background:#1a121bec;border:1px solid #432536;border-radius:22px;padding:15px;display:flex;flex-direction:column;gap:12px}.chathead{display:flex;justify-content:space-between;color:#d9bdca;font-size:12px;letter-spacing:.08em}.tag{color:#ff9bb9;border:1px solid #78324d;border-radius:20px;padding:3px 7px;font-size:10px}
+.messages{display:flex;flex-direction:column;gap:9px;overflow:auto;max-height:340px}.msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:14px;line-height:1.45;white-space:pre-wrap}.bot{align-self:flex-start;background:#2b1a27;border:1px solid #4d2a3e;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#9f234d,#6e1d50);border-bottom-right-radius:5px}
+form{display:flex;gap:8px;margin-top:auto}input{min-width:0;flex:1;background:#100b10;border:1px solid #573044;border-radius:14px;padding:13px;color:white;font-size:14px}button{cursor:pointer}.send,.mic{border:0;border-radius:14px;padding:0 14px;background:linear-gradient(135deg,#e82c5b,#92205b);color:white;font-weight:700}.mic{background:#35202e;border:1px solid #70405a;font-size:18px}.hint{text-align:center;color:#8f7d88;font-size:11px;line-height:1.5}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-5px) scale(1.015)}}
+@keyframes listen{50%{transform:scale(1.1);filter:saturate(1.5) brightness(1.2)}}@keyframes think{to{transform:rotate(360deg) scale(1.04)}}@keyframes speak{25%{transform:scale(1.05);filter:brightness(1.3)}60%{transform:scale(1.09)}}
+body.listening .orb{animation:listen 1.1s infinite}body.listening .halo{transform:scale(1.35);background:#ff174f66}
+body.thinking .orb{animation:think 2s linear infinite}body.thinking .orb:before{animation-duration:2s}body.thinking .halo{background:#a52cff55}
+body.speaking .orb{animation:speak .7s ease-in-out infinite}body.speaking .halo{transform:scale(1.4);background:#ff3b9b66}
+@media(max-width:380px){body{padding:12px}.orb{width:130px;height:130px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header>NOVE<span>US</span><div class="edition">CRIMSON EDITION 3.0</div></header>
+<section class="hero">
+<div class="orb-wrap"><div class="halo"></div><div class="orb"><div class="core"></div></div></div>
+<div class="status" id="status">● Bereit</div><h1>Hey Jordan.</h1><p class="sub">Was liegt heute an?</p>
+<div class="modes">
+<button class="mode active" data-mode="idle">Bereit</button><button class="mode" data-mode="listening">Zuhören</button><button class="mode" data-mode="thinking">Nachdenken</button><button class="mode" data-mode="speaking">Sprechen</button>
+</div></section>
+<section class="chat"><div class="chathead"><span>GESPRÄCH</span><span class="tag">DEMO</span></div>
+<div class="messages" id="messages"><div class="msg bot">Hey Jordan! Ich bin NOVEUS. Schreib mir etwas oder probiere die Orb-Modi aus. 🔴</div></div>
+<form id="chatForm"><button class="mic" type="button" id="mic" aria-label="Spracheingabe">🎙</button><input id="prompt" placeholder="Schreib NOVEUS eine Nachricht …" autocomplete="off"><button class="send" type="submit">Senden</button></form></section>
+<div class="hint">Dies ist eine Demo ohne Verbindung zu einem echten KI-Modell. Spracheingabe und Sprachausgabe hängen von deinem Browser ab.</div>
+</main>
+<script>
+const statusEl=document.getElementById('status'),messages=document.getElementById('messages');
+const names={idle:'● Bereit',listening:'◉ Ich höre zu …',thinking:'✦ Ich denke nach …',speaking:'♫ Ich spreche …'};
+function setMode(mode){document.body.classList.remove('listening','thinking','speaking');if(mode!=='idle')document.body.classList.add(mode);statusEl.textContent=names[mode];document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode))}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function addMessage(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+function answer(t){t=t.toLowerCase();if(t.includes('name'))return'Ich bin NOVEUS – dein digitaler Assistent in Crimson. 🔴';if(/hallo|hey|hi/.test(t))return'Hey Jordan! Schön, dass du da bist. Was machen wir als Nächstes?';if(t.includes('witz'))return'Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht. 👻';return'Danke für deine Nachricht, Jordan! Ich kann in dieser Demo noch nicht frei antworten. Dafür brauchen wir später eine echte KI-Verbindung.'}
+document.getElementById('chatForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('prompt'),text=input.value.trim();if(!text)return;addMessage(text,'user');input.value='';setMode('thinking');await new Promise(r=>setTimeout(r,700));addMessage(answer(text),'bot');setMode('idle')});
+function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.pitch=.9;u.onstart=()=>setMode('speaking');u.onend=()=>setMode('idle');u.onerror=()=>setMode('idle');window.speechSynthesis.speak(u)}
+messages.addEventListener('click',e=>{const m=e.target.closest('.bot');if(m)speak(m.textContent)});
+const mic=document.getElementById('mic'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const r=new SR();r.lang='de-DE';r.onresult=e=>document.getElementById('prompt').value=e.results[0][0].transcript;r.onend=()=>{if(document.body.classList.contains('listening'))setMode('idle')};mic.addEventListener('click',()=>{setMode('listening');try{r.start()}catch(e){setMode('idle')}})}else mic.addEventListener('click',()=>{addMessage('Spracheingabe wird von diesem Browser nicht unterstützt. Du kannst mir aber schreiben.','bot')});
+</script>
+</body></html>
